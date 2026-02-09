@@ -1,0 +1,106 @@
+CS 506 — Portfolio (Milestone 1)
+================================
+
+Overview
+--------
+This desktop Tkinter application is a small portfolio demonstrating common data structures
+and algorithms with lightweight visualizations and example outputs. It is intended for
+learning, demonstration, and quick benchmarking of basic operations.
+
+Key Features
+------------
+- GUI navigation of pages for: Bubble Sort, Deque (interactive), Graph (list), Matrix Graph,
+  Hash Table, Linked List, Queue, Quickselect, and Stack.
+- Simple visual deque canvas and textual outputs for other structures.
+- Small, self-contained educational implementations (linked lists, queues, stacks,
+  hash table with linear probing, graph representations, sorting and selection tools).
+- Lightweight micro-benchmarks and printed analysis results.
+
+Requirements
+------------
+- Python 3.7+ (Tkinter included in standard library)
+- No external packages required.
+
+Run the application
+-------------------
+1. From a terminal or IDE run:
+   python c:\Users\diaz7\Desktop\code\class\506\assigment_8\main.py
+
+2. Use the Start Page to select any data structure/algorithm page.
+   - Pages with "Run ... Example" output to an on-screen text widget.
+   - Deque page is interactive: enter values, add/remove front/rear, clear, and add random.
+
+Project layout
+--------------
+pages/
+  Start_page.py         -- Main menu frame
+  Page_one.py           -- Bubble Sort analysis (uses pages/data_types/buble_sort.py)
+  Page_two.py           -- Interactive Deque UI (uses pages/data_types/dequeue.py)
+  Page_three.py         -- Graph adjacency list example (pages/data_types/graph_list.py)
+  Page_four.py          -- Matrix graph example (pages/data_types/graph.py)
+  Page_five.py          -- Hash table example (pages/data_types/hash.py)
+  Page_six.py           -- Linked list example (pages/data_types/linked_list.py)
+  Page_seven.py         -- Queue example (pages/data_types/queue.py)
+  Page_eight.py         -- Quickselect example (pages/data_types/quick_sort.py)
+  Page_nine.py          -- Stack example (pages/data_types/stack.py)
+
+pages/data_types/
+  queue.py              -- FIFO queue (linked-list)
+  stack.py              -- LIFO stack (linked-list)
+  linked_list.py        -- Simple singly linked list
+  dequeue.py            -- Doubly-linked deque
+  buble_sort.py         -- BubbleSort analysis (note spelling in filename)
+  quick_sort.py         -- Quickselect implementation and driver
+  graph_list.py         -- Adjacency-list graph utilities
+  graph.py              -- Adjacency-matrix graph utilities
+  hash.py               -- Simple open-addressing hash table (linear probing)
+
+Usage notes
+-----------
+- Navigation: use the Start Page to open specific demonstrations.
+- Text outputs capture print() calls from data structure demos and show timing and example runs.
+- Deque UI: use "Value" input and the four Add/Remove buttons; "Add Random (Rear)" appends a random int.
+- BubbleSort and Quickselect pages run potentially expensive operations for large sizes — expect
+  long delays for large array sizes (especially BubbleSort O(n^2)).
+
+Design decisions and rationale
+------------------------------
+- Simplicity and clarity over production optimization: classes emphasize readability and
+  educational clarity (e.g., explicit Node classes).
+- Linked-list implementations:
+  - Stack and Queue are built on singly-linked nodes with O(1) push/pop (or enqueue/dequeue).
+  - Deque uses a doubly-linked Node with head/tail references for O(1) front/rear ops.
+- Hash table:
+  - Open addressing with linear probing chosen for small fixed-size demo simplicity.
+  - Deletion clears slots to None (no tombstones) — simple but can break probe chains.
+    This choice is intentional to prompt discussion and demonstrate implications.
+- Graphs:
+  - Two representations (list and matrix) demonstrate different tradeoffs (space vs adjacency checks).
+- Benchmarks:
+  - Micro-benchmarks use time.perf_counter() and produce illustrative timings.
+  - Timing is not intended as rigorous benchmarking; it is educational and environment-dependent.
+
+Known issues & caveats
+----------------------
+- Filenames include minor inconsistencies (e.g., buble_sort.py) — functionality is intact, but
+  be careful when importing or refactoring.
+- Hash.delete strategy can make some keys unreachable after deletion; this is documented in the UI.
+- The app runs all pages eagerly at startup (all frames instantiated). For many pages or heavy
+  initialization, consider lazily creating pages when first requested.
+
+Extending the project
+---------------------
+- Replace simple hash deletion with tombstone markers to preserve probe chains.
+- Add persistent logging or export of benchmark results (CSV).
+- Improve deque visualization (animated transitions).
+- Add unit tests under a tests/ folder using pytest or unittest.
+- Convert to lazy page construction in main.py to reduce startup time.
+
+Development & contribution
+--------------------------
+- Code is intentionally straightforward to aid learning. If contributing:
+  - Maintain clear docstrings and comments.
+  - Preserve simple behaviors used by the GUI (method names expected by pages).
+  - Run the app after changes to ensure GUI integration remains consistent.
+
+s
